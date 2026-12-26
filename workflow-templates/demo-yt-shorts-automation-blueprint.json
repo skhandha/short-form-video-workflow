@@ -1,0 +1,129 @@
+{
+  "name": "Demo - YT Shorts Automation",
+  "flow": [
+    {
+      "id": 1,
+      "module": "builtin:BasicRepeater",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "step": "REPLACE_WITH_STEP",
+        "start": "REPLACE_WITH_START",
+        "repeats": "REPLACE_WITH_REPEATS"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:filterRowsAdvanced",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "tq": "REPLACE_WITH_TQ",
+        "from": "REPLACE_WITH_FROM",
+        "select": "list",
+        "sheetId": "REPLACE_WITH_SHEETID",
+        "spreadsheetId": "REPLACE_WITH_SPREADSHEETID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "canva:exportDesign",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "format": {
+          "type": "REPLACE_WITH_TYPE",
+          "pages": "{{1.i}}",
+          "quality": "REPLACE_WITH_QUALITY"
+        },
+        "folderId": "REPLACE_WITH_FOLDERID",
+        "design_id": "REPLACE_WITH_DESIGN_ID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "role": "user",
+        "message": "REPLACE_WITH_MESSAGE",
+        "assistantId": "REPLACE_WITH_ASSISTANTID"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "module": "instagram-business:CreateAReelPost",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "caption": "{{7.result}}",
+        "accountId": "REPLACE_WITH_ACCOUNTID",
+        "video_url": "{{3.url}}",
+        "share_to_feed": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "youtube:uploadVideo",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "data": "{{3.data}}",
+        "title": "REPLACE_WITH_TITLE",
+        "fileName": "REPLACE_WITH_FILENAME",
+        "publishAt": "{{addDays(now; 1.i * 2)}}",
+        "categoryId": "REPLACE_WITH_CATEGORYID",
+        "description": "{{7.result}}",
+        "privacyStatus": "REPLACE_WITH_PRIVACYSTATUS",
+        "containsSyntheticMedia": false,
+        "selfDeclaredMadeForKids": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}

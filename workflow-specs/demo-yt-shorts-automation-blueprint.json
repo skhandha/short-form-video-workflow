@@ -1,0 +1,75 @@
+{
+  "workflow": "Demo - YT Shorts Automation",
+  "platform": "Make.com",
+  "sequence": [
+    {
+      "id": 1,
+      "module": "builtin:BasicRepeater",
+      "configuration_fields": [
+        "repeats",
+        "start",
+        "step"
+      ],
+      "branches": []
+    },
+    {
+      "id": 2,
+      "module": "google-sheets:filterRowsAdvanced",
+      "configuration_fields": [
+        "from",
+        "select",
+        "sheetId",
+        "spreadsheetId",
+        "tq"
+      ],
+      "branches": []
+    },
+    {
+      "id": 3,
+      "module": "canva:exportDesign",
+      "configuration_fields": [
+        "design_id",
+        "folderId",
+        "format"
+      ],
+      "branches": []
+    },
+    {
+      "id": 7,
+      "module": "openai-gpt-3:messageAssistantAdvanced",
+      "configuration_fields": [
+        "assistantId",
+        "message",
+        "role"
+      ],
+      "branches": []
+    },
+    {
+      "id": 8,
+      "module": "instagram-business:CreateAReelPost",
+      "configuration_fields": [
+        "accountId",
+        "caption",
+        "share_to_feed",
+        "video_url"
+      ],
+      "branches": []
+    },
+    {
+      "id": 5,
+      "module": "youtube:uploadVideo",
+      "configuration_fields": [
+        "categoryId",
+        "containsSyntheticMedia",
+        "data",
+        "description",
+        "fileName",
+        "privacyStatus",
+        "publishAt",
+        "selfDeclaredMadeForKids",
+        "title"
+      ],
+      "branches": []
+    }
+  ]
+}
